@@ -2,12 +2,13 @@
 
 Aplicación Android tipo Radarbot, gratis y sin anuncios, para Ruben.
 
-**Versión actual: v1.2** — paquete `es.radaralerta.app`, versionCode 3, Android 7.0+
+**Versión actual: v1.2.1** — paquete `es.radaralerta.app`, versionCode 4, Android 7.0+
 
 ## Descargar
 
-- **APK v1.2:** instala esta; actualiza a la v1.1 sin desinstalar (misma firma).
-- También se conserva la v1.1 en el historial.
+- **APK v1.2.1:** instala esta; actualiza a la v1.1 / v1.2 sin desinstalar (misma firma).
+- También se conservan la v1.1 y la v1.2 en el historial.
+- **v1.2.1 corrige la instalación:** la v1.2 no se instalaba en algunos móviles (Android decía "no compatible") porque su manifest no declaraba la versión de Android ni las pantallas/densidades; la v1.2.1 declara minSdk 24 / targetSdk 34 y todas las pantallas con cualquier densidad.
 
 Instala la APK en el móvil, da permiso de ubicación, Bluetooth y notificaciones, pulsa **Iniciar GPS** y luego **Actualizar ahora** con internet.
 
@@ -29,7 +30,8 @@ Instala la APK en el móvil, da permiso de ubicación, Bluetooth y notificacione
 
 - `radar-alerta.html` — la app completa (WebView)
 - `radares.json` — base de radares, puntos negros, escuelas y tramos que la app descarga al actualizarse
-- `radar-alerta-1.2.apk` — APK firmada (debug) v1.2, con Car App Library
+- `radar-alerta-1.2.1.apk` — APK firmada (debug) v1.2.1, con Car App Library
+- `radar-alerta-1.2.apk` — APK firmada (debug) v1.2, con Car App Library (no se instalaba en algunos móviles; usa la 1.2.1)
 
 ## Compilar v1.2
 
