@@ -1,0 +1,1 @@
+{"description":"Mini-app Zepp OS para Amazfit Bip 5: velocidad, limite y proximo radar de Radar Alerta. ESQUELETO, no compilado ni probado en reloj real.","devDependencies":{"@zeppos/zeus-cli":"^2.0.0"},"name":"radar-alerta-zepp","private":true,"scripts":{"build":"zeus build","dev":"zeus dev","preview":"zeus preview"},"version":"0.1.0"}
