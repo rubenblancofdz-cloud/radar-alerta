@@ -2,11 +2,11 @@
 
 Aplicación Android tipo Radarbot, gratis y sin anuncios, para Ruben.
 
-**Versión actual: v1.2.1** — paquete `es.radaralerta.app`, versionCode 4, Android 7.0+
+**Versión actual: v1.3** — paquete `es.radaralerta.app`, versionCode 5, Android 7.0+
 
 ## Descargar
 
-- **APK v1.2.1:** instala esta; actualiza a la v1.1 / v1.2 sin desinstalar (misma firma).
+- **APK v1.3:** instala esta; actualiza a la v1.1 / v1.2 / v1.2.1 sin desinstalar (misma firma).
 - También se conservan la v1.1 y la v1.2 en el historial.
 - **v1.2.1 corrige la instalación:** la v1.2 no se instalaba en algunos móviles (Android decía "no compatible") porque su manifest no declaraba la versión de Android ni las pantallas/densidades; la v1.2.1 declara minSdk 24 / targetSdk 34 y todas las pantallas con cualquier densidad.
 
@@ -25,11 +25,15 @@ Instala la APK en el móvil, da permiso de ubicación, Bluetooth y notificacione
 - Arranque automático por Bluetooth, segundo plano con notificación persistente, alertas en smartwatch por notificación de Android
 - Declaración de navegación para Android Auto (`automotive_app_desc`)
 - **v1.2 — Android Auto real (Car App Library 1.7.0):** `RadarCarService` (categoría NAVIGATION, `minCarApiLevel` 1) con pantalla de navegación en la pantalla del coche: velocidad grande, límite, próxima alerta (radar / punto negro / escuela / tramo) con distancia, y acciones para abrir la app en el móvil y actualizar. La app del móvil escribe velocidad, límite y alerta en `SharedPreferences` (`radar_alerta_live`) y la pantalla del coche la lee cada 2 s. **No probado en un coche real**: la proyección no se ha verificado en una unidad de Android Auto y para publicar en Google Play como app de Auto sigue haciendo falta la revisión de Google.
+- **v1.3 — Navegar con Google Maps:** en la pestaña Navegar, el botón «🗺️ Navegar con Google Maps» abre el destino en Google Maps (app o web) con navegación por voz; Radar Alerta sigue en segundo plano avisando de radares por notificación. El navegador interno OSRM con asistente de carril sigue intacto.
+- **v1.3 — Todo por pestañas independientes:** 12 pestañas (Inicio, Mapa, Navegar, Radares, Puntos negros, Tráfico, Tiempo, Gasolineras, Cámaras DGT, Reloj, Historial, Ajustes), una función por pestaña, con barra desplazable horizontalmente. La velocidad, el límite, el asistente de carril y el mapa siguen siempre visibles arriba.
+- **v1.3 — Botón de prueba en el reloj:** en la pestaña Reloj, «🔔 Probar aviso en el reloj» genera el primer aviso para que Radar Alerta aparezca en la lista de Zepp (Alertas de aplicaciones) del Amazfit Bip 5.
 
 ## Archivos
 
 - `radar-alerta.html` — la app completa (WebView)
 - `radares.json` — base de radares, puntos negros, escuelas y tramos que la app descarga al actualizarse
+- `radar-alerta-1.3.apk` — APK firmada (debug) v1.3, con Car App Library y navegación con Google Maps
 - `radar-alerta-1.2.1.apk` — APK firmada (debug) v1.2.1, con Car App Library
 - `radar-alerta-1.2.apk` — APK firmada (debug) v1.2, con Car App Library (no se instalaba en algunos móviles; usa la 1.2.1)
 
