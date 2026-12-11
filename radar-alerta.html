@@ -117,7 +117,7 @@ body.car{font-size:18px}body.car .speed .v{font-size:84px}body.car header h1{fon
 </section>
 
 <section id="tab-navegar" class="hidden">
-<div class="card"><h3>🧭 Navegador GPS con asistente de carril</h3><p>Ruta con <b>OSRM + OpenStreetMap</b> (gratis, sin clave). Escribe un destino, o toca un destino rápido. La ruta se dibuja en el mapa, con instrucciones giro a giro, distancia y ETA. El asistente de carril se activa al acercarte a cada cruce.</p>
+<div class="card"><h3>🧭 Navegador GPS con asistente de carril</h3><p>Ruta con <b>OSRM (servidor FOSSGIS, gratis, sin clave)</b> con respaldo en el servidor de demostración de OSRM. Escribe un destino, o toca un destino rápido. La ruta se dibuja en el mapa, con instrucciones giro a giro, distancia y ETA. El asistente de carril se activa al acercarte a cada cruce.</p>
 <input id="destInput" placeholder="Destino: ej. Getafe, Madrid, Toledo…" enterkeyhint="go">
 <div class="row"><button class="primary" onclick="routeTo(document.getElementById('destInput').value)">▶ Navegar</button><button onclick="routeFewest(document.getElementById('destInput').value)">🛡️ Ruta con menos radares</button><button onclick="googleMapsTo(document.getElementById('destInput').value)">🗺️ Navegar con Google Maps</button><button onclick="clearRoute()">✕ Quitar ruta</button></div>
 <p style="font-size:12.5px;color:var(--muted)">Google Maps lleva la navegación por voz y Radar Alerta sigue en segundo plano avisando de radares por notificación (activa el segundo plano en Ajustes). Si ya calculaste una ruta aquí, Google Maps usa ese mismo destino; si no, busca el destino que escribas.</p>
@@ -182,11 +182,11 @@ body.car{font-size:18px}body.car .speed .v{font-size:84px}body.car header h1{fon
 <div class="row" style="margin-top:10px"><button class="primary" onclick="saveSettings()">💾 Guardar ajustes</button><button onclick="if(confirm('¿Borrar mis avisos reportados y la base descargada?')){localStorage.removeItem('ra_reports');localStorage.removeItem('ra_remote');location.reload()}">🗑️ Borrar mis datos</button></div>
 <p style="font-size:12.5px;color:var(--muted)">Privacidad: tu posición solo se usa en este móvil para calcular velocidad y avisos. No se sube a ningún servidor, salvo las consultas normales a OSM / OSRM / DGT para mapas, rutas y tráfico.</p></div>
 <div class="card"><h3>💡 Otras ideas que he añadido en v1.1</h3><p>• <b>HUD:</b> pantalla espejo para reflejar la velocidad en el parabrisas de noche.<br>• <b>Modo Moto:</b> avisos solo por voz y vibración fuerte, botones grandes.<br>• <b>Radares en túnel:</b> te avisan antes de entrar, porque dentro el GPS se pierde.<br>• <b>Cámaras de cinturón / móvil:</b> avisos de cámaras que controlan cinturón y uso del móvil.<br>• <b>Historial de viaje:</b> registro de avisos en tu móvil.<br>• <b>Copiloto:</b> al arrancar el GPS te recuerda ponerte el cinturón.<br><br>Ideas que <b>no</b> he metido porque no son viables en esta APK: app nativa para el reloj (necesita una app Wear OS aparte, no un WebView), mapas 3D offline de todo el mundo (pesan gigas), y widget flotante sobre otras apps (necesita permiso especial de superposición y otra app nativa). Las alertas del reloj sí funcionan por notificación: Android refleja la notificación de Radar Alerta en tu smartwatch emparejado, con vibración.</p></div>
-<div class="card"><h3>🚗 Android Auto</h3><p>La APK declara <b>categoría Navegación para Android Auto</b> (<b>automotive_app_desc</b>) y trae <b>Modo Coche</b> con botones y textos grandes, ideal para la pantalla del coche. Ojo, con toda honestidad: la proyección completa en la pantalla del coche con la librería oficial de Google (Car App Library) y la revisión de Google Play es un paso aparte; esta versión funciona como navegador en el móvil en Modo Coche y se puede usar con el soporte del coche, y declara la compatibilidad para Auto. Para publicarla en Play como app de Auto haría falta esa librería y la aprobación de Google. En v1.1 se añaden: zonas escolares, velocidad media en tramo, ruta con menos radares, filtro por sentido, arranque por Bluetooth y segundo plano con notificación.</p><p><span class="badge">Paquete: es.radaralerta.app</span> <span class="badge">v1.3</span> <span class="badge">Android 7.0+</span></p></div>
+<div class="card"><h3>🚗 Android Auto</h3><p>La APK declara <b>categoría Navegación para Android Auto</b> (<b>automotive_app_desc</b>) y trae <b>Modo Coche</b> con botones y textos grandes, ideal para la pantalla del coche. Ojo, con toda honestidad: la proyección completa en la pantalla del coche con la librería oficial de Google (Car App Library) y la revisión de Google Play es un paso aparte; esta versión funciona como navegador en el móvil en Modo Coche y se puede usar con el soporte del coche, y declara la compatibilidad para Auto. Para publicarla en Play como app de Auto haría falta esa librería y la aprobación de Google. En v1.1 se añaden: zonas escolares, velocidad media en tramo, ruta con menos radares, filtro por sentido, arranque por Bluetooth y segundo plano con notificación.</p><p><span class="badge">Paquete: es.radaralerta.app</span> <span class="badge">v1.4</span> <span class="badge">Android 7.0+</span></p></div>
 <div class="card"><h3>ℹ️ Aviso legal</h3><p>Esta app avisa de radares fijos y puntos negros a partir de datos públicos (DGT / OSM). No detecta emisiones de radar ni inhibe nada. Respeta siempre los límites y la señalización real: la base puede estar desactualizada o tener errores. No uses el móvil en la mano mientras conduces.</p></div>
 </section>
 
-<div class="foot">Fuentes: DGT Punto de Acceso Nacional — Radares fijos DATEX2 v3.7 (CC-BY) · OpenStreetMap © colaboradores (ODbL) · Overpass API · OSRM · Nominatim · Open-Meteo · MITERD carburantes · DGT infocar.dgt.es/etraffic · Cámaras: DGT / SCT / Gobierno Vasco (2.343 cámaras).<br><br>Hecho para Ruben · Radar Alerta v1.3 · <a href="#" onclick="openUrl('https://nap.dgt.es/');return false">NAP DGT</a> · <a href="#" onclick="openUrl('https://www.dgt.es/');return false">DGT</a></div>
+<div class="foot">Fuentes: DGT Punto de Acceso Nacional — Radares fijos DATEX2 v3.7 (CC-BY) · OpenStreetMap © colaboradores (ODbL) · Overpass API · OSRM · Nominatim · Open-Meteo · MITERD carburantes · DGT infocar.dgt.es/etraffic · Cámaras: DGT / SCT / Gobierno Vasco (2.343 cámaras).<br><br>Hecho para Ruben · Radar Alerta v1.4 · <a href="#" onclick="openUrl('https://nap.dgt.es/');return false">NAP DGT</a> · <a href="#" onclick="openUrl('https://www.dgt.es/');return false">DGT</a></div>
 
 <script>
 const BUNDLED_RADARS=[
@@ -343,17 +343,34 @@ renderMarkers();renderNear();if(manual)alert('Actualización completada.\n\nRada
 }
 function toggleAutoUpd(){settings.auto=settings.auto==='on'?'off':'on';localStorage.setItem('ra_settings',JSON.stringify(settings));document.getElementById('autoBtn').textContent='Auto: '+settings.auto.toUpperCase();document.getElementById('setAuto').value=settings.auto;}
 function saveSettings(){settings.dist=document.getElementById('setDist').value;settings.tol=document.getElementById('setTol').value;settings.voice=document.getElementById('setVoice').value;settings.auto=document.getElementById('setAuto').value;settings.dirFilter=document.getElementById('setDir').value;settings.school=document.getElementById('setSchool').value;settings.btAuto=document.getElementById('setBt').value;settings.bgMode=document.getElementById('setBg').value;settings.routeOnly=document.getElementById('setRouteOnly').value;settings.watch=document.getElementById('setWatch').value;localStorage.setItem('ra_settings',JSON.stringify(settings));try{if(window.Android&&Android.setBtAuto)Android.setBtAuto(settings.btAuto==='on');if(window.Android&&Android.setBgMode)Android.setBgMode(settings.bgMode==='on');}catch(e){}alert('Ajustes guardados. Bluetooth y segundo plano se aplican al reiniciar la app.');}
+async function fetchRouteJSON(url){
+const c=new AbortController();const to=setTimeout(()=>c.abort(),10000);
+try{const r=await fetch(url,{signal:c.signal,headers:{'Accept':'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.routes||!j.routes.length)throw new Error('sin rutas en la respuesta');return j;}finally{clearTimeout(to);}
+}
+// Calcula una ruta OSRM: 1) puente nativo Android (sin CORS ni origen file://),
+// 2) FOSSGIS (servidor público OSRM) y 3) router.project-osrm.org de respaldo.
+async function fetchRoute(oLon,oLat,dLon,dLat,alternatives){
+const alt=alternatives?'&alternatives=3':'';
+const q='?overview=full&geometries=geojson&steps=true'+alt;
+const path=oLon+','+oLat+';'+dLon+','+dLat+q;
+try{if(window.Android&&Android.routeJson){const raw=Android.routeJson(oLon,oLat,dLon,dLat,!!alternatives);if(raw){const j=JSON.parse(raw);if(j.routes&&j.routes.length)return j;}}}catch(e){}
+let lastErr=null;
+for(const base of ['https://routing.openstreetmap.de/routed-car/route/v1/driving/','https://router.project-osrm.org/route/v1/driving/']){
+try{return await fetchRouteJSON(base+path);}catch(e){lastErr=e;}
+}
+throw lastErr||new Error('fallo de ruta');
+}
 async function routeTo(q){if(!q){alert('Escribe un destino.');return;}if(!pos){alert('Activa primero el GPS: la ruta se calcula desde tu posición. Si no tienes GPS, prueba en un rato al aire libre.');return;}
 document.getElementById('routeInfo').textContent='Buscando “'+q+'”…';
-try{const g=await fetch('https://nominatim.openstreetmap.org/search?format=json&q='+encodeURIComponent(q)+'&limit=1',{headers:{'Accept':'application/json'}});const gj=await g.json();if(!gj.length){document.getElementById('routeInfo').textContent='No encontré ese destino. Prueba con ciudad + calle.';return;}
+try{const g=await fetch('https://nominatim.openstreetmap.org/search?format=json&q='+encodeURIComponent(q)+'&limit=1',{headers:{'Accept':'application/json'}});const gj=await g.json();if(!gj.length){document.getElementById('routeInfo').textContent='No encontré ese destino en el mapa. Prueba con ciudad + calle, o usa el botón de Google Maps, que busca el destino directamente.';return;}
 const dest={lat:+gj[0].lat,lon:+gj[0].lon,name:gj[0].display_name};
 window._lastDest={lat:dest.lat,lon:dest.lon,name:dest.name};
-const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${pos.lon},${pos.lat};${dest.lon},${dest.lat}?overview=full&geometries=geojson&steps=true`);const j=await r.json();if(!j.routes||!j.routes.length){document.getElementById('routeInfo').textContent='OSRM no pudo calcular la ruta.';return;}
+const j=await fetchRoute(pos.lon,pos.lat,dest.lon,dest.lat,false);
 routeData=j.routes[0];currentStepIdx=0;
 if(routeLayer)map.removeLayer(routeLayer);routeLayer=L.geoJSON(routeData.geometry,{color:'#0a84ff',weight:6}).addTo(map);map.fitBounds(routeLayer.getBounds());
 const mins=Math.round(routeData.duration/60),kms=(routeData.distance/1000).toFixed(1);
 document.getElementById('routeInfo').innerHTML='Destino: <b>'+dest.name+'</b><br>Distancia: <b>'+kms+' km</b> · Tiempo: <b>'+mins+' min</b> · Llegada aprox. '+new Date(Date.now()+routeData.duration*1000).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
-renderSteps();updateLane();speak('Ruta calculada. '+kms+' kilómetros, '+mins+' minutos.');}catch(e){document.getElementById('routeInfo').textContent='Error de ruta (¿sin internet?): '+e.message;}}
+renderSteps();updateLane();speak('Ruta calculada. '+kms+' kilómetros, '+mins+' minutos.');}catch(e){document.getElementById('routeInfo').textContent='No se pudo calcular la ruta: fallaron los servidores de rutas (FOSSGIS y OSRM). Comprueba internet e inténtalo de nuevo, o usa el botón de Google Maps.';}}
 async function googleMapsTo(q){
 if(window._lastDest){try{if(window.Android&&Android.openGoogleMaps){Android.openGoogleMaps(window._lastDest.lat,window._lastDest.lon,window._lastDest.name||'');return;}}catch(e){}window.open('https://www.google.com/maps/dir/?api=1&destination='+window._lastDest.lat+','+window._lastDest.lon,'_blank');return;}
 if(!q){alert('Escribe un destino o calcula primero una ruta aquí.');return;}
@@ -382,14 +399,14 @@ document.getElementById('routeInfo').textContent='Buscando rutas alternativas y 
 try{const g=await fetch('https://nominatim.openstreetmap.org/search?format=json&q='+encodeURIComponent(q)+'&limit=1');const gj=await g.json();if(!gj.length){document.getElementById('routeInfo').textContent='No encontré ese destino.';return;}
 const dest={lat:+gj[0].lat,lon:+gj[0].lon,name:gj[0].display_name};
 window._lastDest={lat:dest.lat,lon:dest.lon,name:dest.name};
-const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${pos.lon},${pos.lat};${dest.lon},${dest.lat}?overview=full&geometries=geojson&steps=true&alternatives=3`);const j=await r.json();if(!j.routes||!j.routes.length){document.getElementById('routeInfo').textContent='OSRM no pudo calcular la ruta.';return;}
+const j=await fetchRoute(pos.lon,pos.lat,dest.lon,dest.lat,true);
 function countRadars(route){let n=0;const coords=route.geometry.coordinates;for(let i=0;i<coords.length;i+=5){const lon=coords[i][0],lat=coords[i][1];for(const rd of radars){if(haversine(lat,lon,rd.lat,rd.lon)<180){n++;break;}}}return n;}
 const scored=j.routes.map((rt,idx)=>({idx,route:rt,radars:countRadars(rt),kms:(rt.distance/1000).toFixed(1),mins:Math.round(rt.duration/60)}));
 scored.sort((a,b)=>a.radars-b.radars||a.route.duration-b.route.duration);
 const best=scored[0];routeData=best.route;currentStepIdx=0;
 if(routeLayer)map.removeLayer(routeLayer);routeLayer=L.geoJSON(routeData.geometry,{color:'#30d158',weight:6}).addTo(map);map.fitBounds(routeLayer.getBounds());
 document.getElementById('routeInfo').innerHTML='Destino: <b>'+dest.name+'</b><br><b>🛡️ Ruta con menos radares elegida:</b> '+best.kms+' km · '+best.mins+' min · <b>'+best.radars+' radares cerca de la ruta</b><br>Alternativas: '+scored.map(s=>'Ruta '+(s.idx+1)+': '+s.kms+' km, '+s.mins+' min, '+s.radars+' radares').join(' · ');
-renderSteps();updateLane();speak('Ruta con menos radares calculada. '+best.radars+' radares en ruta.');}catch(e){document.getElementById('routeInfo').textContent='Error: '+e.message;}}
+renderSteps();updateLane();speak('Ruta con menos radares calculada. '+best.radars+' radares en ruta.');}catch(e){document.getElementById('routeInfo').textContent='No se pudo calcular la ruta: fallaron los servidores de rutas (FOSSGIS y OSRM). Comprueba internet e inténtalo de nuevo, o usa el botón de Google Maps.';}}
 function clearRoute(){routeData=null;if(routeLayer){map.removeLayer(routeLayer);routeLayer=null;}document.getElementById('lane').classList.remove('show');document.getElementById('routeInfo').textContent='Sin ruta.';document.getElementById('stepsList').innerHTML='';document.getElementById('nextMan').textContent='—';}
 async function fetchTraffic(){const el=document.getElementById('trafficInfo');el.textContent='Consultando incidencias DGT…';
 try{const r=await fetch('https://www.incidenciastrafico.es/accidentes/',{mode:'no-cors'});el.innerHTML='No se puede leer el listado DGT directamente desde la app por CORS, pero el mapa oficial está actualizado cada 5 minutos. <b>Abre el mapa oficial DGT</b> para ver accidentes, cortes, obras y retenciones en directo.';}catch(e){el.textContent='Abre el mapa oficial DGT para el tráfico en directo.';}
